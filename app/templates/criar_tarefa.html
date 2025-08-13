@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+        <fieldset>
+            <legend>Criar Nova Tarefa</legend>
+            <div class="form-group">
+                {{ form.titulo.label }}
+                {% if form.titulo.errors %}
+                    {{ form.titulo(class="form-control is-invalid") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.titulo.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.titulo(class="form-control") }}
+                {% endif %}
+            </div>
+             <div class="form-group">
+                {{ form.descricao.label }}
+                 {{ form.descricao(class="form-control", rows=4) }}
+            </div>
+            <div class="form-group">
+                {{ form.prazo.label }}
+                {% if form.prazo.errors %}
+                    {{ form.prazo(class="form-control is-invalid") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.prazo.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.prazo(class="form-control") }}
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.prioridade.label }}
+                {{ form.prioridade(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.responsavel.label }}
+                {{ form.responsavel(class="form-control") }}
+            </div>
+        </fieldset>
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+    </form>
+</div>
+{% endblock content %}

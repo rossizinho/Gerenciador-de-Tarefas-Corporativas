@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Tight Corporation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="{{ url_for('main.home') }}" class="nav-brand">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo da Tight Corporation">
+                    <span class="nav-brand-text">Tight Corporation</span>
+                </a>
+
+                <div class="nav-links">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.is_admin() %}
+                            <a href="{{ url_for('main.admin_dashboard') }}">Painel Admin</a>
+                            <a href="{{ url_for('main.gerenciar_usuarios') }}">Usuários</a>
+                            <a href="{{ url_for('main.criar_tarefa') }}">Nova Tarefa</a>
+                            <a href="{{ url_for('main.criar_usuario') }}">Criar Usuário</a>
+                        {% else %}
+                            <a href="{{ url_for('main.funcionario_dashboard') }}">Minhas Tarefas</a>
+                        {% endif %}
+
+                        <div class="nav-separator"></div>
+
+                        <span class="nav-user-info">
+                            {{ current_user.nome }} ({{ current_user.perfil.value }})
+                        </span>
+                        <a href="{{ url_for('main.logout') }}" class="btn btn-logout">Sair</a>
+                    {% else %}
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>&copy; 2025 - Tight Corporation</p>
+    </footer>
+</body>
+</html>

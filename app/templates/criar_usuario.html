@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+        <fieldset>
+            <legend>Criar Novo Usuário</legend>
+            <div class="form-group">
+                {{ form.nome.label }}
+                {{ form.nome(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.senha.label }}
+                {{ form.senha(class="form-control") }}
+            </div>
+             <div class="form-group">
+                {{ form.confirmar_senha.label }}
+                {{ form.confirmar_senha(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.perfil.label }}
+                {{ form.perfil(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.setor.label }}
+                {{ form.setor(class="form-control") }}
+            </div>
+        </fieldset>
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+    </form>
+</div>
+{% endblock content %}

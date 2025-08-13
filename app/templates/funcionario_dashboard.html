@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Minhas Tarefas</h1>
+    <p>Aqui estão as tarefas atribuídas a você.</p>
+
+    <div class="filter-container">
+         <form method="GET" action="{{ url_for('main.funcionario_dashboard') }}" class="filter-form">
+            <div class="filter-group">
+                <label for="prioridade">Prioridade</label>
+                <select name="prioridade" id="prioridade">
+                    <option value="">Todas</option>
+                    <option value="1">1 - Urgente</option>
+                    <option value="2">2 - Alta</option>
+                    <option value="3">3 - Média</option>
+                    <option value="4">4 - Baixa</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="prazo">Prazo</label>
+                <input type="date" name="prazo" id="prazo">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+                Filtrar
+            </button>
+        </form>
+    </div>
+
+    <div class="task-list">
+        {% for tarefa in tarefas %}
+            <div class="task-card priority-{{ tarefa.prioridade }} status-{{ tarefa.status.name.lower() }}">
+                <h3>{{ tarefa.titulo }}</h3>
+                <p><strong>Prazo:</strong> {{ tarefa.prazo.strftime('%d/%m/%Y') }}</p>
+                <p><strong>Status:</strong> {{ tarefa.status.value }}</p>
+                <p><strong>Prioridade:</strong> {{ tarefa.prioridade }}</p>
+                <p>{{ tarefa.descricao }}</p>
+                {% if tarefa.status.name == 'Em_Andamento' %}
+                    <form action="{{ url_for('main.concluir_tarefa', tarefa_id=tarefa.id) }}" method="POST" style="margin-top: 15px;">
+                        <button type="submit" class="btn btn-success">Marcar como Concluída</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% else %}
+            <p>Você não tem nenhuma tarefa pendente.</p>
+        {% endfor %}
+    </div>
+{% endblock content %}
