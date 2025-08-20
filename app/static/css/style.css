@@ -9,6 +9,10 @@
   --cor-texto-principal: #e2e8f0;
   --cor-texto-secundario: #94a3b8;
   --cor-borda-suave: #334155;
+
+  /* COR ATUALIZADA PARA A NAVBAR */
+  --cor-navbar-fundo: #1e293b; /* Mantido o tom escuro do container para coesão */
+
   --cor-sucesso: #27ae60;
   --cor-perigo: #c0392b;
   --prioridade-1: #e74c3c;
@@ -51,8 +55,9 @@ h1, h2, h3, h4 {
   line-height: 1.3;
 }
 
+/* ESTILO DA NAVBAR ATUALIZADO */
 header nav {
-  background-color: var(--cor-fundo-container);
+  background-color: var(--cor-navbar-fundo);
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--cor-borda-suave);
   position: sticky; top: 0; z-index: 1000;
@@ -133,6 +138,7 @@ header nav {
 .form-control { width: 100%; padding: 12px 15px; border: 1px solid var(--cor-borda-suave); border-radius: var(--raio-borda); transition: all 0.2s; background-color: var(--cor-fundo-escuro-1); color: var(--cor-texto-principal); }
 .form-control:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 3px rgba(95, 168, 211, 0.2); }
 .extra-links { text-align: center; margin-top: 25px; font-size: 0.9rem; }
+.extra-links a { color: var(--cor-primaria); }
 
 .alert { padding: 15px; margin-bottom: 20px; border-radius: var(--raio-borda); text-align: center; border: 1px solid transparent; }
 .alert-success { background-color: rgba(39, 174, 96, 0.1); color: #6eec9a; border-color: var(--cor-sucesso); }
@@ -140,7 +146,6 @@ header nav {
 .is-invalid { border-color: var(--cor-perigo) !important; }
 .invalid-feedback { color: var(--cor-perigo); font-size: 0.875em; margin-top: 5px; display: block; }
 
-/* --- NOVOS ESTILOS PARA A BARRA DE FILTROS --- */
 .filter-container {
   background: var(--cor-fundo-container);
   padding: 20px;
@@ -150,15 +155,15 @@ header nav {
 }
 .filter-form {
   display: flex;
-  flex-wrap: wrap; /* Permite que os filtros quebrem para a linha de baixo em telas menores */
+  flex-wrap: wrap;
   gap: 20px;
-  align-items: flex-end; /* Alinha os itens pela base */
+  align-items: flex-end;
 }
 .filter-group {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  flex-grow: 1; /* Faz os grupos de filtro ocuparem o espaço disponível */
+  flex-grow: 1;
 }
 .filter-group label {
   font-size: 0.8rem;
@@ -177,10 +182,8 @@ header nav {
   font-size: 0.95rem;
 }
 .filter-form .btn {
-  flex-shrink: 0; /* Impede que o botão encolha */
+  flex-shrink: 0;
 }
-/* --- FIM DOS NOVOS ESTILOS --- */
-
 
 .task-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; margin-top: 20px; }
 .task-card { background: var(--cor-fundo-container); padding: 25px; border-radius: var(--raio-borda); box-shadow: var(--sombra-padrao); border-left: 6px solid; transition: all 0.2s; border: 1px solid var(--cor-borda-suave);}

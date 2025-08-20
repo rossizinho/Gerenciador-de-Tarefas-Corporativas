@@ -60,9 +60,24 @@ def logout():
 def funcionario_dashboard():
     if current_user.is_admin():
         return redirect(url_for('main.admin_dashboard'))
+
     query = Tarefa.query.filter_by(id_funcionario_atribuido=current_user.id)
+
+    f_prioridade = request.args.get('prioridade', '')
+    f_prazo = request.args.get('prazo', '')
+
+    if f_prioridade:
+        query = query.filter(Tarefa.prioridade == f_prioridade)
+    if f_prazo:
+        query = query.filter(Tarefa.prazo == f_prazo)
+
     tarefas = query.order_by(Tarefa.prazo.asc()).all()
-    return render_template('funcionario_dashboard.html', title='Meu Painel', tarefas=tarefas)
+
+    return render_template('funcionario_dashboard.html',
+                           title='Minhas Tarefas',
+                           tarefas=tarefas,
+                           f_prioridade=f_prioridade,
+                           f_prazo=f_prazo)
 
 
 @main.route("/admin/dashboard")
@@ -70,11 +85,34 @@ def funcionario_dashboard():
 @admin_required
 def admin_dashboard():
     query = Tarefa.query
+
+    # Pega os valores do filtro da URL
+    f_status = request.args.get('status', '')
+    f_funcionario = request.args.get('funcionario', '')
+    f_setor = request.args.get('setor', '')
+
+    # Aplica os filtros na busca ao banco de dados
+    if f_status:
+        query = query.filter(Tarefa.status == StatusTarefa[f_status])
+    if f_funcionario:
+        query = query.filter(Tarefa.id_funcionario_atribuido == f_funcionario)
+    if f_setor:
+        query = query.filter(Tarefa.id_setor == f_setor)
+
     tarefas = query.order_by(Tarefa.prazo.asc()).all()
-    funcionarios = User.query.filter_by(perfil=Perfil.Funcionario).all()
+
+    funcionarios = User.query.filter(User.perfil == Perfil.Funcionario).all()
     setores = Setor.query.filter(Setor.nome != 'A ser definido').all()
-    return render_template('admin_dashboard.html', title='Painel Admin', tarefas=tarefas, funcionarios=funcionarios,
-                           setores=setores)
+
+    # A MUDANÇA ESTÁ AQUI: Enviamos os filtros de volta para a página
+    return render_template('admin_dashboard.html',
+                           title='Painel Admin',
+                           tarefas=tarefas,
+                           funcionarios=funcionarios,
+                           setores=setores,
+                           f_status=f_status,
+                           f_funcionario=f_funcionario,
+                           f_setor=f_setor)
 
 
 @main.route('/admin/gerenciar_usuarios')

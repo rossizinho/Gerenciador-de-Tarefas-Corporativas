@@ -9,17 +9,17 @@
             <div class="filter-group">
                 <label for="prioridade">Prioridade</label>
                 <select name="prioridade" id="prioridade">
-                    <option value="">Todas</option>
-                    <option value="1">1 - Urgente</option>
-                    <option value="2">2 - Alta</option>
-                    <option value="3">3 - Média</option>
-                    <option value="4">4 - Baixa</option>
+                    <option value="" {% if not f_prioridade %}selected{% endif %}>Todas</option>
+                    <option value="1" {% if f_prioridade == '1' %}selected{% endif %}>1 - Urgente</option>
+                    <option value="2" {% if f_prioridade == '2' %}selected{% endif %}>2 - Alta</option>
+                    <option value="3" {% if f_prioridade == '3' %}selected{% endif %}>3 - Média</option>
+                    <option value="4" {% if f_prioridade == '4' %}selected{% endif %}>4 - Baixa</option>
                 </select>
             </div>
 
             <div class="filter-group">
-                <label for="prazo">Prazo</label>
-                <input type="date" name="prazo" id="prazo">
+                <label for="prazo">Filtrar por Prazo</label>
+                <input type="date" name="prazo" id="prazo" value="{{ f_prazo or '' }}">
             </div>
 
             <button type="submit" class="btn btn-primary">
@@ -30,21 +30,23 @@
     </div>
 
     <div class="task-list">
-        {% for tarefa in tarefas %}
-            <div class="task-card priority-{{ tarefa.prioridade }} status-{{ tarefa.status.name.lower() }}">
-                <h3>{{ tarefa.titulo }}</h3>
-                <p><strong>Prazo:</strong> {{ tarefa.prazo.strftime('%d/%m/%Y') }}</p>
-                <p><strong>Status:</strong> {{ tarefa.status.value }}</p>
-                <p><strong>Prioridade:</strong> {{ tarefa.prioridade }}</p>
-                <p>{{ tarefa.descricao }}</p>
-                {% if tarefa.status.name == 'Em_Andamento' %}
-                    <form action="{{ url_for('main.concluir_tarefa', tarefa_id=tarefa.id) }}" method="POST" style="margin-top: 15px;">
-                        <button type="submit" class="btn btn-success">Marcar como Concluída</button>
-                    </form>
-                {% endif %}
-            </div>
+        {% if tarefas %}
+            {% for tarefa in tarefas %}
+                <div class="task-card priority-{{ tarefa.prioridade }} status-{{ tarefa.status.name.lower() }}">
+                    <h3>{{ tarefa.titulo }}</h3>
+                    <p><strong>Prazo:</strong> {{ tarefa.prazo.strftime('%d/%m/%Y') }}</p>
+                    <p><strong>Status:</strong> {{ tarefa.status.value }}</p>
+                    <p><strong>Prioridade:</strong> {{ tarefa.prioridade }}</p>
+                    <p>{{ tarefa.descricao }}</p>
+                    {% if tarefa.status.name == 'Em_Andamento' %}
+                        <form action="{{ url_for('main.concluir_tarefa', tarefa_id=tarefa.id) }}" method="POST" style="margin-top: 15px;">
+                            <button type="submit" class="btn btn-success">Marcar como Concluída</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
         {% else %}
-            <p>Você não tem nenhuma tarefa pendente.</p>
-        {% endfor %}
+            <p style="color: var(--cor-texto-principal); text-align: center;">Nenhuma tarefa encontrada com os filtros aplicados.</p>
+        {% endif %}
     </div>
 {% endblock content %}

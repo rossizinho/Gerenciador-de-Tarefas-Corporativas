@@ -10,18 +10,18 @@
             <div class="filter-group">
                 <label for="status">Status</label>
                 <select name="status" id="status">
-                    <option value="">Todos</option>
-                    <option value="Em_Andamento">Em Andamento</option>
-                    <option value="Concluida">Concluída</option>
+                    <option value="" {% if not f_status %}selected{% endif %}>Todos</option>
+                    <option value="Em_Andamento" {% if f_status == 'Em_Andamento' %}selected{% endif %}>Em Andamento</option>
+                    <option value="Concluida" {% if f_status == 'Concluida' %}selected{% endif %}>Concluída</option>
                 </select>
             </div>
 
             <div class="filter-group">
                 <label for="funcionario">Funcionário</label>
                 <select name="funcionario" id="funcionario">
-                    <option value="">Todos</option>
+                    <option value="" {% if not f_funcionario %}selected{% endif %}>Todos</option>
                     {% for func in funcionarios %}
-                    <option value="{{ func.id }}">{{ func.nome }}</option>
+                    <option value="{{ func.id }}" {% if f_funcionario == func.id|string %}selected{% endif %}>{{ func.nome }}</option>
                     {% endfor %}
                 </select>
             </div>
@@ -29,9 +29,9 @@
             <div class="filter-group">
                 <label for="setor">Setor</label>
                 <select name="setor" id="setor">
-                    <option value="">Todos</option>
+                    <option value="" {% if not f_setor %}selected{% endif %}>Todos</option>
                     {% for s in setores %}
-                    <option value="{{ s.id }}">{{ s.nome }}</option>
+                    <option value="{{ s.id }}" {% if f_setor == s.id|string %}selected{% endif %}>{{ s.nome }}</option>
                     {% endfor %}
                 </select>
             </div>
@@ -44,22 +44,24 @@
     </div>
 
     <div class="task-list">
-        {% for tarefa in tarefas %}
-            <div class="task-card priority-{{ tarefa.prioridade }} status-{{ tarefa.status.name.lower() }}">
-                <h3>{{ tarefa.titulo }}</h3>
-                <p><strong>Responsável:</strong> {{ tarefa.responsavel.nome }} ({{ tarefa.setor.nome }})</p>
-                <p><strong>Prazo:</strong> {{ tarefa.prazo.strftime('%d/%m/%Y') }}</p>
-                <p><strong>Status:</strong> {{ tarefa.status.value }}</p>
-                <p><strong>Prioridade:</strong> {{ tarefa.prioridade }}</p>
-                <p>{{ tarefa.descricao|truncate(100) }}</p>
-                {% if tarefa.status.name == 'Em_Andamento' %}
-                    <form action="{{ url_for('main.concluir_tarefa', tarefa_id=tarefa.id) }}" method="POST" style="margin-top: 15px;">
-                        <button type="submit" class="btn btn-success">Marcar como Concluída</button>
-                    </form>
-                {% endif %}
-            </div>
+        {% if tarefas %}
+            {% for tarefa in tarefas %}
+                <div class="task-card priority-{{ tarefa.prioridade }} status-{{ tarefa.status.name.lower() }}">
+                    <h3>{{ tarefa.titulo }}</h3>
+                    <p><strong>Responsável:</strong> {{ tarefa.responsavel.nome }} ({{ tarefa.setor.nome }})</p>
+                    <p><strong>Prazo:</strong> {{ tarefa.prazo.strftime('%d/%m/%Y') }}</p>
+                    <p><strong>Status:</strong> {{ tarefa.status.value }}</p>
+                    <p><strong>Prioridade:</strong> {{ tarefa.prioridade }}</p>
+                    <p>{{ tarefa.descricao|truncate(100) }}</p>
+                    {% if tarefa.status.name == 'Em_Andamento' %}
+                        <form action="{{ url_for('main.concluir_tarefa', tarefa_id=tarefa.id) }}" method="POST" style="margin-top: 15px;">
+                            <button type="submit" class="btn btn-success">Marcar como Concluída</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
         {% else %}
-            <p>Nenhuma tarefa encontrada com os filtros aplicados.</p>
-        {% endfor %}
+            <p style="color: var(--cor-texto-principal); text-align: center;">Nenhuma tarefa encontrada com os filtros aplicados.</p>
+        {% endif %}
     </div>
 {% endblock content %}
