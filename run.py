@@ -41,5 +41,6 @@ with app.app_context():
         db.session.add(novo_admin)
         db.session.commit()
 
-if __name__ == '__main__':
-    app.run(debug=True)
+
+ if __name__ == '__main__':
+   app.run(host='0.0.0.0', port=5000)
